@@ -1,7 +1,7 @@
 /*
 Theme Name: Cornerstone
 Description: A WordPress theme for the IndieWeb with microformats2, ActivityPub, and Webmentions support. Built on the principle that you own your digital home.
-Version: 1.1.8
+Version: 1.1.9
 Author: Khurt Williams
 License: GPL v2 or later
 
@@ -522,22 +522,28 @@ figure.wp-block-pullquote {
 
 /* Comments */
 .comments-area {
-    margin: 3rem 0;
-    padding-top: 2rem;
+    margin: 2rem 0;
+    padding-top: 1.5rem;
     border-top: 1px solid #e1e1e1;
 }
 
 .comment-respond {
-    margin-bottom: 3rem;
+    margin-bottom: 1.5rem;
 }
 
 .comment-reply-title {
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
 }
 
 .comment-form {
     display: grid;
-    gap: 1rem;
+    gap: 0.75rem;
+}
+
+/* The grid gap already spaces the fields; drop the paragraph margin */
+.comment-form p {
+    margin: 0;
 }
 
 .comment-form label {
@@ -937,8 +943,8 @@ figure.wp-block-pullquote {
 
 /* ActivityPub Reactions */
 .activitypub-reactions {
-    margin: 0 0 3rem;
-    padding: 2rem;
+    margin: 0 0 2rem;
+    padding: 1.25rem 1.5rem;
     background: #f9f9f9;
     border-radius: 8px;
     border-top: 1px solid #e1e1e1;
@@ -946,15 +952,15 @@ figure.wp-block-pullquote {
 
 .activitypub-reactions h3 {
     margin-top: 0;
-    margin-bottom: 1.5rem;
-    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
     color: #333;
     font-weight: 600;
 }
 
 .ap-likes,
 .ap-boosts {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
 }
 
 .ap-likes:last-child,
@@ -965,7 +971,7 @@ figure.wp-block-pullquote {
 .ap-likes strong,
 .ap-boosts strong {
     display: block;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
     color: #666;
     font-size: 0.95rem;
     font-weight: 600;
@@ -985,6 +991,38 @@ figure.wp-block-pullquote {
 
 .reaction-avatars a:hover {
     transform: translateY(-2px);
+}
+
+/* Webmention plugin's Likes / Reposts lists inside the comments area */
+.comments-area > h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.comments-area .reaction-list {
+    display: flow-root; /* contain the plugin's floated avatars */
+    margin: 0 0 1.5rem;
+    padding: 0;
+}
+
+.comments-area .reaction-list li {
+    margin-left: 0;
+    margin-right: 0.25rem;
+}
+
+.comments-area .reaction-list img {
+    width: 40px;
+    height: 40px;
+}
+
+.webmention-form {
+    margin: 1rem 0 0;
+}
+
+.akismet_comment_form_privacy_notice {
+    margin-bottom: 0;
+    font-size: 0.85rem;
+    color: #666;
 }
 
 .reaction-avatar {
@@ -1094,6 +1132,10 @@ figure.wp-block-pullquote {
         background: #2a2a2a;
         border-color: #444;
         color: #e1e1e1;
+    }
+
+    .akismet_comment_form_privacy_notice {
+        color: #aaa;
     }
 
     /* ActivityPub reactions dark mode */

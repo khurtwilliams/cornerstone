@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.9] - 2026-12-07
+
+### Changed
+- Tighter Fediverse Interactions box: less padding, a smaller heading and smaller gaps
+- Tighter Webmention Likes/Reposts lists: smaller heading, no list indent, 40px avatars
+- Tighter comment form: removed the paragraph margin that doubled the gap between fields, smaller "Leave a Comment" heading, and a 5-row comment box instead of 8
+
 ## [1.1.8] - 2026-12-07
 
 ### Changed
