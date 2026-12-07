@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.14] - 2026-12-07
+
+### Changed
+- Even tighter comments: smaller padding, gaps and paragraph spacing; 40px avatars (32px on replies) instead of 50px; name and date sit closer together
+
+## [1.1.13] - 2026-12-07
+
+### Changed
+- Replies are indented 27px inside the parent comment's box, with no vertical rule (18px on phones)
+
+## [1.1.12] - 2026-12-07
+
+### Changed
+- Tighter comment list: smaller boxes and gaps, no trailing paragraph margin, and a smaller "N comments" heading
+- Replies show as an indented thread with a rule on the left instead of a second box. The indent is 9px instead of 76px (the browser's list padding was being added to the theme's margin)
+- Each reply thread no longer ends with about 63px of empty space
+
+### Fixed
+- Empty paragraphs left by block-editor comments are hidden
+
+## [1.1.11] - 2026-12-07
+
+### Fixed
+- The comment form heading always reads "Leave a Comment". It used to switch to "N comments on <title>" once a post had comments, which repeated the count shown above the comment list
+
 ## [1.1.10] - 2026-12-07
 
 ### Changed

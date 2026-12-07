@@ -14,7 +14,8 @@ if (post_password_required()) {
 <?php if (comments_open()) : ?>
     <?php
     comment_form(array(
-        'title_reply' => get_comments_number() == 0 ? __('Leave a Comment', 'cornerstone') : sprintf(_n('One comment on &ldquo;%2$s&rdquo;', '%1$s comments on &ldquo;%2$s&rdquo;', get_comments_number(), 'cornerstone'), number_format_i18n(get_comments_number()), get_the_title()),
+        // The comment count is shown on the list below, so the form keeps a plain label
+        'title_reply' => __('Leave a Comment', 'cornerstone'),
         'class_form' => 'comment-form h-entry',
         'comment_field' => '<div class="comment-form-comment"><label for="comment">' . __('Comment', 'cornerstone') . ' *</label><textarea id="comment" name="comment" class="e-content p-summary" cols="45" rows="5" required></textarea></div>',
     ));
