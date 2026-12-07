@@ -128,8 +128,9 @@
 	    </article>
 
             <?php
-            // Display ActivityPub Interactions - only on single post pages
-            if (is_single()) {
+            // Display ActivityPub Interactions - only on single post pages, and
+            // only when the Webmention plugin isn't already listing them
+            if (is_single() && !cornerstone_webmention_shows_reactions()) {
                 global $wpdb;
                 $post_id   = get_the_ID();
                 $cache_key = 'cornerstone_ap_reactions_' . $post_id;
