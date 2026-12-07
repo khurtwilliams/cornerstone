@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.13] - 2026-12-07
+
+### Changed
+- Replies are indented 27px inside the parent comment's box, with no vertical rule (18px on phones)
+
 ## [1.1.12] - 2026-12-07
 
 ### Changed

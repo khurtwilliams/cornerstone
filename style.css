@@ -1,7 +1,7 @@
 /*
 Theme Name: Cornerstone
 Description: A WordPress theme for the IndieWeb with microformats2, ActivityPub, and Webmentions support. Built on the principle that you own your digital home.
-Version: 1.1.12
+Version: 1.1.13
 Author: Khurt Williams
 License: GPL v2 or later
 
@@ -640,19 +640,18 @@ figure.wp-block-pullquote {
     border-radius: 6px;
 }
 
-/* Replies: a rule on the left instead of a second box, and no
+/* Replies: indented inside the parent's box, with no second box and no
    browser list indent on top of the margin */
 .comment-list .children {
     list-style: none;
-    margin: 0.75rem 0 0 0.5rem;
+    margin: 0.75rem 0 0 1.5rem;
     padding: 0;
 }
 
 .comment-list .children .comment {
     margin-bottom: 0.75rem;
-    padding: 0.25rem 0 0.25rem 1rem;
+    padding: 0;
     background: transparent;
-    border-left: 3px solid #e1e1e1;
     border-radius: 0;
 }
 
@@ -922,7 +921,7 @@ figure.wp-block-pullquote {
     }
     
     .comment-list .children {
-        margin-left: 0;
+        margin-left: 1rem;
     }
     
     .footer-content {
@@ -1204,7 +1203,6 @@ figure.wp-block-pullquote {
 
     .comment-list .children .comment {
         background: transparent;
-        border-left-color: #444;
     }
 
     .site-footer {
