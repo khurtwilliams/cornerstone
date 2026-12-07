@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.16] - 2026-12-07
+
+### Fixed
+- Single posts: only one divider line between the tags and the comments. The post's own bottom border is dropped there, since the comments area (or the previous/next links) already draws a top border
+
 ## [1.1.15] - 2026-12-07
 
 ### Fixed
