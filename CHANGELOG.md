@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.14] - 2026-12-07
+
+### Changed
+- Even tighter comments: smaller padding, gaps and paragraph spacing; 40px avatars (32px on replies) instead of 50px; name and date sit closer together
+
 ## [1.1.13] - 2026-12-07
 
 ### Changed
