@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.12] - 2026-12-07
+
+### Changed
+- Tighter comment list: smaller boxes and gaps, no trailing paragraph margin, and a smaller "N comments" heading
+- Replies show as an indented thread with a rule on the left instead of a second box. The indent is 9px instead of 76px (the browser's list padding was being added to the theme's margin)
+- Each reply thread no longer ends with about 63px of empty space
+
+### Fixed
+- Empty paragraphs left by block-editor comments are hidden
+
 ## [1.1.11] - 2026-12-07
 
 ### Fixed

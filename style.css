@@ -1,7 +1,7 @@
 /*
 Theme Name: Cornerstone
 Description: A WordPress theme for the IndieWeb with microformats2, ActivityPub, and Webmentions support. Built on the principle that you own your digital home.
-Version: 1.1.11
+Version: 1.1.12
 Author: Khurt Williams
 License: GPL v2 or later
 
@@ -634,21 +634,35 @@ figure.wp-block-pullquote {
 }
 
 .comment-list .comment {
-    margin-bottom: 2rem;
-    padding: 1.5rem;
+    margin-bottom: 1rem;
+    padding: 1rem 1.25rem;
     background: #f9f9f9;
     border-radius: 6px;
 }
 
+/* Replies: a rule on the left instead of a second box, and no
+   browser list indent on top of the margin */
 .comment-list .children {
     list-style: none;
-    margin-left: 2rem;
-    margin-top: 1rem;
+    margin: 0.75rem 0 0 0.5rem;
+    padding: 0;
+}
+
+.comment-list .children .comment {
+    margin-bottom: 0.75rem;
+    padding: 0.25rem 0 0.25rem 1rem;
+    background: transparent;
+    border-left: 3px solid #e1e1e1;
+    border-radius: 0;
+}
+
+.comment-list .children .comment:last-child {
+    margin-bottom: 0;
 }
 
 .comment-body {
     display: grid;
-    gap: 1rem;
+    gap: 0.5rem;
 }
 
 .comment-author {
@@ -678,6 +692,28 @@ figure.wp-block-pullquote {
 
 .comment-content {
     line-height: 1.6;
+}
+
+.comment-content > :last-child {
+    margin-bottom: 0;
+}
+
+.comment-content p {
+    margin-bottom: 0.75rem;
+}
+
+/* Block-editor comments can leave empty paragraphs behind */
+.comment-content p:empty {
+    display: none;
+}
+
+.comment-reply {
+    font-size: 0.85rem;
+}
+
+.comments-title {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
 }
 
 /* Pagination */
@@ -886,7 +922,7 @@ figure.wp-block-pullquote {
     }
     
     .comment-list .children {
-        margin-left: 1rem;
+        margin-left: 0;
     }
     
     .footer-content {
@@ -1164,6 +1200,11 @@ figure.wp-block-pullquote {
     .author-bio,
     .comment-list .comment {
         background: #2a2a2a;
+    }
+
+    .comment-list .children .comment {
+        background: transparent;
+        border-left-color: #444;
     }
 
     .site-footer {
