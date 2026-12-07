@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.11] - 2026-12-07
+
+### Fixed
+- The comment form heading always reads "Leave a Comment". It used to switch to "N comments on <title>" once a post had comments, which repeated the count shown above the comment list
+
 ## [1.1.10] - 2026-12-07
 
 ### Changed
