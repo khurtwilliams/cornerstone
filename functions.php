@@ -139,6 +139,26 @@ function cornerstone_social_note_webmention_support() {
 }
 add_action('init', 'cornerstone_social_note_webmention_support', 20);
 
+// Jetpack Related Posts: stop appending them to the post content so the
+// theme can place them after the author bio (see cornerstone_related_posts()).
+function cornerstone_move_jetpack_related_posts() {
+    if (is_single() && class_exists('Jetpack_RelatedPosts')) {
+        $jprp = Jetpack_RelatedPosts::init();
+        if (remove_filter('the_content', array($jprp, 'filter_add_target_to_dom'), 40)) {
+            $GLOBALS['cornerstone_related_posts_moved'] = true;
+        }
+    }
+}
+add_action('wp', 'cornerstone_move_jetpack_related_posts', 20);
+
+// Output Jetpack Related Posts where the template calls this. Does nothing
+// unless the filter above was removed, so they are never shown twice.
+function cornerstone_related_posts() {
+    if (!empty($GLOBALS['cornerstone_related_posts_moved'])) {
+        echo do_shortcode('[jetpack-related-posts]');
+    }
+}
+
 // Customize excerpt length
 function cornerstone_excerpt_length($length) {
     return 30;

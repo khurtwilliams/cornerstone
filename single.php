@@ -55,6 +55,53 @@
                     <?php the_content(); ?>
                 </div>
 
+                <?php 
+                // Author Bio
+                if (get_theme_mod('show_author_bio', true)) : ?>
+                    <div class="author-bio h-card">
+                        <div class="author-avatar">
+                            <?php echo get_avatar(get_the_author_meta('ID'), 80, '', '', array('class' => 'u-photo')); ?>
+                        </div>
+                        <div class="author-info">
+                            <h3 class="author-name p-name">
+                                <a href="<?php echo esc_url(get_author_posts_url(get_the_author_meta('ID'))); ?>" class="u-url">
+                                    <?php the_author(); ?>
+                                </a>
+                            </h3>
+                            <div class="author-description p-note">
+                                <?php echo wp_kses_post(get_the_author_meta('description')); ?>
+                            </div>
+<?php
+                            // Social links from customizer
+                            $social_links = array();
+                            for ($i = 1; $i <= 5; $i++) {
+                                $link = get_theme_mod("social_link_$i");
+                                if (!empty($link)) {
+                                    $social_links[] = $link;
+                                }
+                            }
+
+                            if (!empty($social_links)) : ?>
+                                <div class="author-social">
+                                    <?php foreach ($social_links as $link) : ?>
+                                        <?php
+                                        $icon = cornerstone_get_social_icon($link);
+                                        $platform = cornerstone_get_social_platform($link);
+                                        ?>
+                                        <a href="<?php echo esc_url($link); ?>" rel="me noopener" target="_blank" title="<?php echo esc_attr($platform); ?>" class="social-icon">
+                                            <i class="<?php echo esc_attr($icon); ?>"></i>
+                                            <span class="social-platform"><?php echo esc_html($platform); ?></span>
+                                        </a>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php endif; ?>
+
+                        </div>
+                    </div>
+                <?php endif; ?>
+
+                <?php cornerstone_related_posts(); ?>
+
                 <footer class="entry-footer">
                     <?php
                     $categories = get_the_category();
@@ -159,51 +206,6 @@
                     </div>
                 <?php endif; ?>
             <?php } // end is_single() check ?>
-
-            <?php 
-            // Author Bio
-            if (get_theme_mod('show_author_bio', true)) : ?>
-                <div class="author-bio h-card">
-                    <div class="author-avatar">
-                        <?php echo get_avatar(get_the_author_meta('ID'), 80, '', '', array('class' => 'u-photo')); ?>
-                    </div>
-                    <div class="author-info">
-                        <h3 class="author-name p-name">
-                            <a href="<?php echo esc_url(get_author_posts_url(get_the_author_meta('ID'))); ?>" class="u-url">
-                                <?php the_author(); ?>
-                            </a>
-                        </h3>
-                        <div class="author-description p-note">
-                            <?php echo wp_kses_post(get_the_author_meta('description')); ?>
-                        </div>
-<?php
-                        // Social links from customizer
-                        $social_links = array();
-                        for ($i = 1; $i <= 5; $i++) {
-                            $link = get_theme_mod("social_link_$i");
-                            if (!empty($link)) {
-                                $social_links[] = $link;
-                            }
-                        }
-
-                        if (!empty($social_links)) : ?>
-                            <div class="author-social">
-                                <?php foreach ($social_links as $link) : ?>
-                                    <?php
-                                    $icon = cornerstone_get_social_icon($link);
-                                    $platform = cornerstone_get_social_platform($link);
-                                    ?>
-                                    <a href="<?php echo esc_url($link); ?>" rel="me noopener" target="_blank" title="<?php echo esc_attr($platform); ?>" class="social-icon">
-                                        <i class="<?php echo esc_attr($icon); ?>"></i>
-                                        <span class="social-platform"><?php echo esc_html($platform); ?></span>
-                                    </a>
-                                <?php endforeach; ?>
-                            </div>
-                        <?php endif; ?>
-
-                    </div>
-                </div>
-            <?php endif; ?>
 
             <?php
             // Comments
