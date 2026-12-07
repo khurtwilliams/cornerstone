@@ -2,6 +2,35 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.10] - 2026-12-07
+
+### Changed
+- Desktop header is a single row of about 78px: site title and tagline on the left, menu on the right (previously about 170px, stacked). It stays sticky. Phones keep the existing stacked header with the Menu button
+- The last menu item's dropdown opens leftward so it stays on screen
+- Previous/next post links: margins and padding cut to about a third, so the section is about 115px tall
+- Footer widgets: 2rem of padding instead of 3rem; less padding below the main content
+
+## [1.1.9] - 2026-12-07
+
+### Changed
+- Tighter Fediverse Interactions box: less padding, a smaller heading and smaller gaps
+- Tighter Webmention Likes/Reposts lists: smaller heading, no list indent, 40px avatars
+- Tighter comment form: removed the paragraph margin that doubled the gap between fields, smaller "Leave a Comment" heading, and a 5-row comment box instead of 8
+
+## [1.1.8] - 2026-12-07
+
+### Changed
+- Tighter spacing at the end of single posts: less space around the author bio, a slightly smaller bio box, and a smaller gap between the post and the Fediverse interactions
+
+## [1.1.7] - 2026-12-07
+
+### Added
+- Blockquote and pullquote styling, with print and dark-mode rules (synced from the live site)
+- Webmention support for Jetpack Social Notes (synced from the live site)
+
+### Changed
+- On single posts, the author bio now appears directly after the post content, followed by Jetpack Related Posts, then categories and tags. Related Posts are no longer appended to the content; `cornerstone_related_posts()` prints them instead
+
 ## [1.1.6] - 2026-08-19
 
 ### Removed
