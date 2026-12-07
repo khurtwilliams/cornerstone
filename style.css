@@ -1,7 +1,7 @@
 /*
 Theme Name: Cornerstone
 Description: A WordPress theme for the IndieWeb with microformats2, ActivityPub, and Webmentions support. Built on the principle that you own your digital home.
-Version: 1.1.9
+Version: 1.1.10
 Author: Khurt Williams
 License: GPL v2 or later
 
@@ -54,7 +54,7 @@ body {
 
 .site-main {
     flex: 1;
-    padding: 2rem 0;
+    padding: 2rem 0 1rem;
 }
 
 /* Typography */
@@ -185,6 +185,50 @@ a:hover, a:focus {
 .primary-menu .sub-menu a {
     padding: 0.75rem 1rem;
     border-bottom: 1px solid #f0f0f0;
+}
+
+/* Desktop: title and tagline on the left, menu on the right, one row */
+@media screen and (min-width: 783px) {
+    .site-header {
+        padding: 0.6rem 0;
+    }
+
+    .site-header .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+    }
+
+    .site-branding {
+        margin-bottom: 0;
+        min-width: 0;
+    }
+
+    .site-title {
+        font-size: 1.5rem;
+        line-height: 1.3;
+    }
+
+    .site-description {
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+
+    .main-navigation {
+        flex-shrink: 0;
+    }
+
+    .primary-menu li {
+        margin-right: 0;
+        margin-left: 1.75rem;
+    }
+
+    /* The last item sits at the right edge, so open its dropdown leftward */
+    .primary-menu > li:last-child > .sub-menu {
+        left: auto;
+        right: 0;
+    }
 }
 
 /* Post Styles */
@@ -477,10 +521,10 @@ figure.wp-block-pullquote {
 
 /* Post Navigation */
 .post-navigation {
-    margin: 3rem 0;
+    margin: 1rem 0;
     border-top: 1px solid #e1e1e1;
     border-bottom: 1px solid #e1e1e1;
-    padding: 2rem 0;
+    padding: 0.75rem 0;
 }
 
 .post-navigation .nav-links {
@@ -667,7 +711,7 @@ figure.wp-block-pullquote {
 }
 
 .footer-widgets {
-    padding: 3rem 0;
+    padding: 2rem 0;
 }
 
 .footer-widget-areas {
