@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.8] - 2026-12-07
+
+### Changed
+- Tighter spacing at the end of single posts: less space around the author bio, a slightly smaller bio box, and a smaller gap between the post and the Fediverse interactions
+
 ## [1.1.7] - 2026-12-07
 
 ### Added
