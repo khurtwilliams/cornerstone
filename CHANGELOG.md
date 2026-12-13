@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.19] - 2026-12-13
+
+### Fixed
+- Removed the circle bullets from the header drop-down menu
+
 ## [1.1.18] - 2026-12-13
 
 ### Changed

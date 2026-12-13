@@ -1,7 +1,7 @@
 /*
 Theme Name: Cornerstone
 Description: A WordPress theme for the IndieWeb with microformats2, ActivityPub, and Webmentions support. Built on the principle that you own your digital home.
-Version: 1.1.18
+Version: 1.1.19
 Author: Khurt Williams
 License: GPL v2 or later
 
@@ -171,6 +171,9 @@ a:hover, a:focus {
     min-width: 200px;
     display: none;
     z-index: 1000;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .primary-menu li:hover .sub-menu {
