@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.20] - 2026-12-13
+
+### Fixed
+- Fediverse quote posts now appear in the comment list
+- The comment count heading no longer includes likes and reposts
+
 ## [1.1.19] - 2026-12-13
 
 ### Fixed

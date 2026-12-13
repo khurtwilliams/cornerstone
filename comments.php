@@ -26,7 +26,7 @@ if (post_password_required()) {
         <div class="comment-list-wrapper">
             <h3 class="comments-title">
                 <?php
-                $comment_count = get_comments_number();
+                $comment_count = cornerstone_listed_comment_count(get_the_ID());
                 printf(_n('One comment', '%1$s comments', $comment_count, 'cornerstone'), number_format_i18n($comment_count));
                 ?>
             </h3>
