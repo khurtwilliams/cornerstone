@@ -357,6 +357,30 @@ add_action('transition_comment_status', function($new_status, $old_status, $comm
     }
 }, 10, 3);
 
+// Show Fediverse quote posts in the comment list. ActivityPub leaves them out of
+// it, and the Webmention plugin's reaction lists don't include them.
+function cornerstone_show_quotes($query) {
+    if (is_admin() || !is_singular() || empty($query->query_vars['type__not_in'])) {
+        return;
+    }
+    $query->query_vars['type__not_in'] = array_values(array_diff((array) $query->query_vars['type__not_in'], array('quote')));
+}
+// Priority 20: after the plugins have added their excluded types
+add_action('pre_get_comments', 'cornerstone_show_quotes', 20);
+
+// Number of comments in the list itself. get_comments_number() also counts
+// likes and reposts, which are shown separately.
+function cornerstone_listed_comment_count($post_id) {
+    $args = array('post_id' => $post_id, 'status' => 'approve', 'count' => true);
+
+    // The Webmention plugin doesn't filter count queries, so exclude its types here
+    if (function_exists('separate_webmentions_from_comments') && separate_webmentions_from_comments()) {
+        $args['type__not_in'] = get_webmention_comment_type_names();
+    }
+
+    return (int) get_comments($args);
+}
+
 // Theme Customizer
 function cornerstone_customize_register($wp_customize) {
     // Social Links Section
