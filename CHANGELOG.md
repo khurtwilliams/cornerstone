@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.18] - 2026-12-13
+
+### Changed
+- The footer menu supports drop-downs
+
 ## [1.1.17] - 2026-12-13
 
 ### Changed

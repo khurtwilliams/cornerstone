@@ -42,7 +42,6 @@
                         'container'            => 'nav',
                         'container_class'      => 'footer-navigation',
                         'container_aria_label' => __('Footer Menu', 'cornerstone'),
-                        'depth'                => 1,
                         'fallback_cb'          => false,
                     ));
                     ?>
