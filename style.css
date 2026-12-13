@@ -1,7 +1,7 @@
 /*
 Theme Name: Cornerstone
 Description: A WordPress theme for the IndieWeb with microformats2, ActivityPub, and Webmentions support. Built on the principle that you own your digital home.
-Version: 1.1.17
+Version: 1.1.18
 Author: Khurt Williams
 License: GPL v2 or later
 
@@ -845,6 +845,52 @@ figure.wp-block-pullquote {
 .footer-navigation a:hover {
     color: white;
     text-decoration: underline;
+}
+
+/* Footer drop-down menus: they open upwards */
+.footer-navigation li {
+    position: relative;
+}
+
+.footer-navigation .sub-menu {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    min-width: 220px;
+    padding: 0.5rem 0;
+    background: #333;
+    border: 1px solid #555;
+    z-index: 1000;
+}
+
+.footer-navigation li:hover > .sub-menu,
+.footer-navigation li:focus-within > .sub-menu {
+    display: flex;
+}
+
+.footer-navigation .sub-menu a {
+    display: block;
+    padding: 0.5rem 1rem;
+}
+
+.footer-navigation li.menu-item-has-children > a {
+    color: white;
+    font-weight: 600;
+}
+
+@media screen and (max-width: 782px) {
+    .footer-navigation .sub-menu {
+        position: static;
+        transform: none;
+        display: flex;
+        background: transparent;
+        border: none;
+        padding: 0;
+    }
 }
 
 .rss-link {
