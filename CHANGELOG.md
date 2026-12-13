@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.17] - 2026-12-13
+
+### Changed
+- The Footer Menu is now displayed between the copyright line and the RSS link
+
 ## [1.1.16] - 2026-12-07
 
 ### Fixed
