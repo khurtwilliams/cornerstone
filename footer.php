@@ -36,6 +36,17 @@
                 <div class="footer-content">
                     <p class="copyright">&copy; <?php echo date('Y'); ?> <a href="<?php echo esc_url(home_url('/')); ?>"><?php bloginfo('name'); ?></a></p>
 
+                    <?php
+                    wp_nav_menu(array(
+                        'theme_location'       => 'footer',
+                        'container'            => 'nav',
+                        'container_class'      => 'footer-navigation',
+                        'container_aria_label' => __('Footer Menu', 'cornerstone'),
+                        'depth'                => 1,
+                        'fallback_cb'          => false,
+                    ));
+                    ?>
+
                     <div class="rss-link">
                         <a href="<?php bloginfo('rss2_url'); ?>" title="<?php _e('RSS Feed', 'cornerstone'); ?>">
                             <?php _e('RSS', 'cornerstone'); ?>

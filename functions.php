@@ -159,6 +159,15 @@ function cornerstone_related_posts() {
     }
 }
 
+// True when the Webmention plugin shows its own Likes / Reposts lists above
+// the comment form. Those lists include ActivityPub likes and boosts, so the
+// theme's Fediverse Interactions box would show them a second time.
+function cornerstone_webmention_shows_reactions() {
+    return function_exists('separate_webmentions_from_comments')
+        && separate_webmentions_from_comments()
+        && get_option('webmention_show_facepile', 1);
+}
+
 // Customize excerpt length
 function cornerstone_excerpt_length($length) {
     return 30;

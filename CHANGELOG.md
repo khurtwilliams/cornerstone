@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.17] - 2026-12-13
+
+### Changed
+- The Footer Menu is now displayed between the copyright line and the RSS link
+
+## [1.1.16] - 2026-12-07
+
+### Fixed
+- Single posts: only one divider line between the tags and the comments. The post's own bottom border is dropped there, since the comments area (or the previous/next links) already draws a top border
+
+## [1.1.15] - 2026-12-07
+
+### Fixed
+- Fediverse likes and boosts no longer appear twice. The theme's Fediverse Interactions box is shown only when the Webmention plugin isn't showing its own Likes/Reposts lists (plugin off, or its "separate" or "facepile" setting off)
+
 ## [1.1.14] - 2026-12-07
 
 ### Changed
