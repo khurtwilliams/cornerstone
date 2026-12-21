@@ -434,6 +434,15 @@ figure.wp-block-pullquote {
     line-height: 1.4;
 }
 
+/* Quote with a caption inside a figure */
+figure > blockquote {
+    margin-bottom: 0;
+}
+
+figure > blockquote + figcaption {
+    margin: 0.5em 0 0 calc(4px + 1.25rem);
+}
+
 /* Tables */
 .entry-content table {
     width: 100%;
